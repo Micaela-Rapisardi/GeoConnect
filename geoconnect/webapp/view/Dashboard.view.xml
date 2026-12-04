@@ -1,0 +1,303 @@
+<mvc:View
+    controllerName="ar.com.geoconnect.geoconnect.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+
+    <Page
+        id="page"
+        title="{i18n>title}"
+        class="sapUiContentPadding">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Title
+                    text="Análisis territorial de Argentina"
+                    level="H1"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Text
+                    text="Panel demostrativo de indicadores censales"
+                    class="sapUiSmallMarginBottom"/>
+
+                <MessageStrip
+                    text="Datos ficticios para demostración. No representan cifras oficiales."
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="false"
+                    class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+                <HBox
+                    wrap="Wrap"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginBottom">
+
+                    <Panel
+                        width="19rem"
+                        backgroundDesign="Solid"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox 
+                                alignItems="Center"
+                                justifyContent="Center"
+                                class="sapUiSmallMargin">
+
+                                <Text text="POBLACIÓN TOTAL"
+                                    class="sapUiTinyMarginBottom"/>
+                                <Title text="{territorial>/nationalPopulationFormatted}" level="H2"/>
+                                <Text text="Población total del país - Censo"/>
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <Panel
+                        width="19rem"
+                        backgroundDesign="Solid"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox 
+                                alignItems="Center"
+                                justifyContent="Center"
+                                class="sapUiSmallMargin">
+
+                                <Text text="COBERTURA TERRITORIAL"
+                                    class="sapUiTinyMarginBottom"/>
+                                <Title text="{territorial>/jurisdictionCount}" level="H2"/>
+                                <Text text="Jurisdicciones con datos"/>
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <Panel
+                        width="19rem"
+                        backgroundDesign="Solid"
+                        class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox 
+                                alignItems="Center"
+                                justifyContent="Center"
+                                class="sapUiMediumMargin">
+                                
+                                <Text text="INDICADOR GENERAL"
+                                    class="sapUiTinyMarginBottom"/>
+                                <Title
+                                    text="{territorial>/nationalIndicator}"
+                                    level="H2"/>
+                                <Text text="Población en viviendas colectivas"/>
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                </HBox>
+
+                <Title
+                    text="Indicadores por jurisdicción"
+                    level="H2"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"/>
+
+                    <Panel
+                        headerText="Distribución territorial de Argentina"
+                        width="100%"
+                        class="sapUiSmallMarginBottom">
+
+                        <content>
+                            <VBox
+                                alignItems="Center"
+                                class="sapUiSmallMargin">
+
+                                <FlexBox
+                                    width="100%"
+                                    justifyContent="Center"
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginBottom">
+
+                                    <Image
+                                        src="/images/argentina-provincias.svg"
+                                        alt="Mapa de Argentina con divisiones provinciales"
+                                        decorative="false"
+                                        densityAware="false"
+                                        width="50%"
+                                        height="auto"
+                                        class="mapaCentrado"/>
+                                </FlexBox>
+
+                                <Text
+                                    text="Mapa de referencia. Los indicadores presentados son ficticios y no representan datos oficiales."
+                                    textAlign="Center"
+                                    width="100%"/>
+                            </VBox>
+                        </content>
+                    </Panel>
+                    
+                    <Panel
+                        headerText="Comparación del indicador por jurisdicción"
+                        class="sapUiResponsiveMargin"
+                        width="auto">
+
+                        <content>
+                            <viz:VizFrame
+                                id="jurisdictionChart"
+                                vizType="bar"
+                                width="100%"
+                                height="400px"
+                                uiConfig="{applicationSet: 'fiori'}"
+                                vizProperties='{
+                                    "title": {
+                                        "visible": true,
+                                        "text": "Población en viviendas colectivas (%) por jurisdicción"
+                                    },
+                                    "plotArea": {
+                                        "dataLabel": {
+                                            "visible": false,
+                                            "showValue": true,
+                                            "formatString": "#,##0"
+                                        }
+                                    },
+                                    "valueAxis": {
+                                        "title": {
+                                            "visible": true,
+                                            "text": "Porcentaje (%)"
+                                        }
+                                    },
+                                    "categoryAxis": {
+                                        "title": {
+                                            "visible": true,
+                                            "text": "Jurisdicción"
+                                        }
+                                    }
+                                }'>
+
+                                <viz:dataset>
+                                    <viz.data:FlattenedDataset
+                                        data="{chart>/jurisdictions}">
+
+                                        <viz.data:dimensions>
+                                            <viz.data:DimensionDefinition
+                                                name="Jurisdicción"
+                                                value="{chart>name}"/>
+                                        </viz.data:dimensions>
+
+                                        <viz.data:measures>
+                                            <viz.data:MeasureDefinition
+                                                name="Indicador (%)"
+                                                value="{chart>indicatorValue}"/>
+                                        </viz.data:measures>
+
+                                    </viz.data:FlattenedDataset>
+                                </viz:dataset>
+
+                                <viz:feeds>
+                                    <viz.feeds:FeedItem
+                                        uid="valueAxis"
+                                        type="Measure"
+                                        values="Indicador (%)"/>
+                                    <viz.feeds:FeedItem
+                                        uid="categoryAxis"
+                                        type="Dimension"
+                                        values="Jurisdicción"/>
+                                </viz:feeds>
+                            </viz:VizFrame>
+                        </content>
+                    </Panel>
+
+
+                    <HBox
+                        width="100%"
+                        wrap="Wrap"
+                        justifyContent="SpaceBetween"
+                        alignItems="End"
+                        class="sapUiSmallMarginBottom">
+
+                        <VBox width="48%">
+                            <Label text="Buscar jurisdicción"/>
+                            <SearchField
+                                id="jurisdictionSearch"
+                                width="100%"
+                                placeholder="Buscar jurisdicción..."
+                                liveChange=".onSearch"/>
+                        </VBox>
+
+                        <VBox width="48%">
+                            <Label text="Seleccionar jurisdicción"/>
+                            <Select
+                                id="jurisdictionSelector"
+                                width="100%"
+                                selectedKey="all"
+                                change=".onJurisdictionChange"
+                                items="{territorial>/jurisdictionOptions}">
+
+                                <core:Item
+                                    key="{territorial>key}"
+                                    text="{territorial>text}"/>
+
+                            </Select>
+                        </VBox>
+
+                    </HBox>  
+
+                    
+                    <Text
+                        id="resultsCounter"
+                        text="12 jurisdicciones"
+                        class="sapUiSmallMarginBottom"/>
+ 
+
+                    <Table
+                        id="territorialTable"
+                        items="{
+                            path: 'territorial>/jurisdictions'
+                        }"
+                        inset="false"
+                        growing="true"
+                        growingThreshold="10"
+                        sticky="ColumnHeaders">
+
+                        
+                        <columns>
+                            <Column width="12rem">
+                                <Text text="Jurisdicción"/>
+                            </Column>
+
+                            <Column width="11rem" hAlign="End">
+                                <Text text="Población (ejemplo)"/>
+                            </Column>
+
+                            <Column width="8rem" hAlign="End">
+                                <Text text="Indicador (%)"/>
+                            </Column>
+
+                            <Column width="13rem" hAlign="Center">
+                                <Text text="Visualización"/>
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{territorial>name}"/>
+                                    <Text text="{territorial>population}"/>
+                                    <Text text="{territorial>indicator}"/>
+                                    <ProgressIndicator
+                                        percentValue="{territorial>indicatorBar}"
+                                        displayValue="{territorial>indicator}"
+                                        width="9rem"
+                                        state="{= ${territorial>indicatorValue} > 0.7 ? 'Warning' : 'Success' }"/>
+
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>
