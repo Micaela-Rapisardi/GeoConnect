@@ -58,7 +58,7 @@
     "": {
         "type": "sap.ui.model.odata.v4.ODataModel",
         "settings": {
-            "serviceUrl": "/odata/v4/censo/",
+            "serviceUrl": "https://geoconnect-api-maj1.onrender.com/odata/v4/censo/",
             "synchronizationMode": "None",
             "operationMode": "Server",
             "autoExpandSelect": true,
