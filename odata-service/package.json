@@ -12,5 +12,15 @@
   "scripts": {
     "start": "cds-serve"
   },
-  "private": true
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": "sqlite:memory",
+      "auth": {
+        "[production]": {
+          "impl": "./srv/public-auth.js"
+        }
+      }
+    }
+  }
 }

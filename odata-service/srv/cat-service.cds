@@ -1,5 +1,8 @@
-@odata service CatalogService {
-  entity Books { 
-    key ID:Integer; title:String; author:String;
+@requires: 'authenticated-user'
+service CatalogService {
+  entity Books {
+    key ID: Integer;
+    title: String;
+    author: String;
   }
-} 
+}
