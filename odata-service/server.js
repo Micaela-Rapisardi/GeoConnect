@@ -14,7 +14,7 @@ cds.on('bootstrap', app => {
             res.setHeader('Vary', 'Origin');
             res.setHeader(
                 'Access-Control-Allow-Methods',
-                'GET, HEAD, OPTIONS'
+                'GET, HEAD, POST, OPTIONS'
             );
 
             const requestedHeaders =
