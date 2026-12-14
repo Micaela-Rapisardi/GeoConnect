@@ -3,7 +3,11 @@
   "sap.app": {
     "id": "ar.com.geoconnect.geoconnect",
     "type": "application",
-    "i18n": "i18n/i18n.properties",
+    "i18n": {
+        "bundleUrl": "i18n/i18n.properties",
+        "supportedLocales": [""],
+        "fallbackLocale": ""
+    },
     "applicationVersion": {
       "version": "0.0.1"
     },
@@ -20,7 +24,7 @@
     "technology": "UI5",
     "icons": {
       "icon": "",
-      "favIcon": "",
+      "favIcon": "favicon.svg",
       "phone": "",
       "phone@2": "",
       "tablet": "",
@@ -52,7 +56,9 @@
     "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-            "bundleName": "ar.com.geoconnect.geoconnect.i18n.i18n"
+          "bundleName": "ar.com.geoconnect.geoconnect.i18n.i18n",
+          "supportedLocales": [""],
+          "fallbackLocale": ""
         }
     },
     "": {
